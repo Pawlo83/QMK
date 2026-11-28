@@ -1,0 +1,13 @@
+#pragma once
+#include QMK_KEYBOARD_H
+
+void audio_switch(uint16_t fn_key) {
+    tap_code16(LCTL(fn_key));
+    wait_ms(100);
+    tap_code16(LCTL(LSFT(fn_key))); 
+    wait_ms(100);
+}
+
+void audio_h(tap_dance_state_t *state, void *user_data) { audio_switch(KC_F14); }
+void audio_s(tap_dance_state_t *state, void *user_data) { audio_switch(KC_F13); }
+void audio_g(tap_dance_state_t *state, void *user_data) { audio_switch(KC_F15); }
